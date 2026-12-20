@@ -12,7 +12,10 @@ func _physics_process(delta):
 	
 	#Grounded animation switch
 	if is_on_floor():
-		if not velocity == Vector2(0, 0):
+		if not velocity && Input.is_action_just_pressed("up"):
+			# climb logic
+			pass
+		elif not velocity == Vector2(0, 0):
 			animated_sprite_2d.play("walk")
 		else:
 			animated_sprite_2d.play("idle")
